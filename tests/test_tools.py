@@ -327,6 +327,34 @@ class BuildFailures(unittest.TestCase):
         self.assertTrue(libfoo["failedExcerpt"].startswith("FAIL: test_a\nopenttd"))
         self.assertEqual(got["evaluation"]["eval"], 100)
 
+    def test_whole_logs_where_kept(self):
+        """A failed build the archive keeps links to its whole log; one not
+        kept yet doesn't, and without the archive's list none do."""
+        LOG = "https://build-logs.nixkeeper.com/"
+        builds = {b["attr"]: b for b in call("build_failures")["builds"]}
+        self.assertEqual(
+            builds["libfoo"]["failedLog"],
+            LOG + "libfoo/2026-10-13T1000-x86_64-linux-30.log",
+        )
+        self.assertNotIn("failedLog", builds["openttd"])
+        got = call("package", name="openttd")
+        self.assertEqual(
+            got["builds"][0]["failedLog"],
+            LOG + "openttd/2026-10-12T0100-x86_64-linux-20.log",
+        )
+        self.assertNotIn("failedLog", got["newerInDigests"]["builds"][0])
+        files = fixtures.files()
+        for broken in (None, b"not gzip"):
+            with self.subTest(broken=broken):
+                if broken is None:
+                    files.pop(sources.BUILD_LOGS, None)
+                else:
+                    files[sources.BUILD_LOGS] = broken
+                got = tools.call(
+                    fixtures.Context(fixtures.FakeCache(files)), "build_failures", {}
+                )
+                self.assertFalse(any("failedLog" in b for b in got["builds"]))
+
     def test_filters(self):
         self.assertEqual(call("build_failures", reason="tests")["matches"], 1)
         self.assertEqual(call("build_failures", since="24h")["matches"], 1)

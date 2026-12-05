@@ -42,6 +42,7 @@ def digest_url(repo, path):
 
 BUILDS = digest_url("digest-builds", "builds.csv.gz")
 BUILDS_META = digest_url("digest-builds", "meta.json")
+BUILD_LOGS = digest_url("digest-builds", "build-logs.json.gz")
 PRS = digest_url("digest-prs", "prs.json")
 ISSUES = digest_url("digest-prs", "issues.json")
 PRS_META = digest_url("digest-prs", "meta.json")
@@ -315,6 +316,44 @@ class Builds:
 
 def builds(cache):
     return cache.load(BUILDS, lambda data: Builds(gzip.decompress(data)))
+
+
+# Failed builds' whole logs, kept 90 days at build-logs.nixkeeper.com; the
+# digest lists them, as paths <attr>/<finished>-<system>-<build>.log.
+LOG_BUILD = re.compile(r"-([0-9]+)\.log$")
+
+
+def _kept_logs(data):
+    try:
+        index = json.loads(gzip.decompress(data))
+        url = index["url"].rstrip("/")
+        if not url.startswith("https://"):
+            return {}
+        return {
+            found[1]: f"{url}/{path}"
+            for path in index["logs"]
+            if (found := LOG_BUILD.search(path))
+        }
+    except (OSError, EOFError, ValueError, KeyError, AttributeError, TypeError):
+        return {}
+
+
+def with_logs(cache, found):
+    """found's builds, each failed one the archive keeps with "failedLog",
+    its whole log's URL (as nixkeeper's rows have it). As they are when the
+    list can't be read."""
+    try:
+        kept, _ = cache.load(BUILD_LOGS, _kept_logs)
+    except Unavailable:
+        return found
+    return [
+        {**b, "failedLog": kept[str(b.get("build"))]}
+        if b.get("status") == "failed"
+        and not b.get("failedLog")
+        and str(b.get("build")) in kept
+        else b
+        for b in found
+    ]
 
 
 # The update bot's digest (digest-update-bot).

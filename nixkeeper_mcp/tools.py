@@ -163,7 +163,7 @@ def package(ctx, name, repology=False):
         found = {
             "name": name,
             "inDashboard": False,
-            "builds": builds.of(name),
+            "builds": sources.with_logs(cache, builds.of(name)),
             "updateAttempt": attempts.get(name),
         }
         if not found["builds"] and not found["updateAttempt"]:
@@ -206,6 +206,8 @@ def package(ctx, name, repology=False):
             shown["repology"] = row["repology"]
         else:
             shown["repology"] = _repology(row["repology"])
+    if shown.get("builds"):
+        shown["builds"] = sources.with_logs(cache, shown["builds"])
     for build in shown.get("builds") or []:
         if build.get("build"):
             build["url"] = sources.HYDRA_BUILD + str(build["build"])
@@ -227,7 +229,7 @@ def package(ctx, name, repology=False):
     ]
     newer = {}
     if newer_builds:
-        newer["builds"] = newer_builds
+        newer["builds"] = sources.with_logs(cache, newer_builds)
     tried = (row.get("update") or {}).get("attr") or row["name"]
     entry = attempts.get(tried)
     if entry:
@@ -698,7 +700,7 @@ def build_failures(
         found.sort(key=lambda b: b.get("finished") or "", reverse=True)
     return {
         "matches": len(found),
-        "builds": found[:limit],
+        "builds": sources.with_logs(ctx.cache, found[:limit]),
         "evaluation": {
             "eval": meta.get("eval"),
             "revision": meta.get("revision"),
@@ -1183,7 +1185,8 @@ TOOLS = [
         "description": (
             "Search Hydra's builds of nixpkgs master (the builds digest, "
             "hourly) that aren't ok: failed (the package's own failure, with "
-            "why from its log and an excerpt), dependency (blockedBy: which "
+            "why from its log, an excerpt, and failedLog: the whole log at "
+            "build-logs.nixkeeper.com, kept 90 days), dependency (blockedBy: which "
             "dependency failed), unfinished, queued. Newest first, or longest "
             "failing first. With the last success of each."
         ),

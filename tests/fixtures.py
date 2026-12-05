@@ -210,6 +210,17 @@ BUILDS_CSV = (
     + "\n"
 )
 
+# The kept logs: libfoo's failing build in the digest, and openttd's in the
+# dashboard's row (20; the digest's newer 21 isn't kept yet).
+BUILD_LOGS = {
+    "url": "https://build-logs.nixkeeper.com",
+    "logs": {
+        "libfoo/2026-10-13T1000-x86_64-linux-30.log": {"reason": "tests"},
+        "openttd/2026-10-12T0100-x86_64-linux-20.log": {"reason": "compile"},
+    },
+    "gone": {},
+}
+
 ATTEMPTS = [
     {
         "attr": "openttd",
@@ -401,6 +412,7 @@ def files():
             {"prs": [{"number": 1, "behind": "1.18.9", "vulnerable": True}]}
         ).encode(),
         sources.BUILDS: gzip.compress(BUILDS_CSV.encode()),
+        sources.BUILD_LOGS: gzip.compress(json.dumps(BUILD_LOGS).encode()),
         sources.ATTEMPTS: gzip.compress(
             "\n".join(json.dumps(a) for a in ATTEMPTS).encode() + b"\n"
         ),

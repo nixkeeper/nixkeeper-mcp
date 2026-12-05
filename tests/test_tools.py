@@ -1,3 +1,4 @@
+import gzip
 import unittest
 from datetime import timedelta
 
@@ -326,6 +327,40 @@ class BuildFailures(unittest.TestCase):
         # The excerpt's second line starts like a row, and isn't one.
         self.assertTrue(libfoo["failedExcerpt"].startswith("FAIL: test_a\nopenttd"))
         self.assertEqual(got["evaluation"]["eval"], 100)
+
+    def test_whole_logs_where_kept(self):
+        """A failed build the archive keeps links to its whole log; one not
+        kept yet doesn't, and without the archive's list none do."""
+        LOG = "https://build-logs.nixkeeper.com/"
+        builds = {b["attr"]: b for b in call("build_failures")["builds"]}
+        self.assertEqual(
+            builds["libfoo"]["failedLog"],
+            LOG + "libfoo/2026-10-13T1000-x86_64-linux-30.log",
+        )
+        self.assertNotIn("failedLog", builds["openttd"])
+        got = call("package", name="openttd")
+        self.assertEqual(
+            got["builds"][0]["failedLog"],
+            LOG + "openttd/2026-10-12T0100-x86_64-linux-20.log",
+        )
+        self.assertNotIn("failedLog", got["newerInDigests"]["builds"][0])
+        # Not read when no build failed.
+        cache = fixtures.FakeCache()
+        tools.call(fixtures.Context(cache), "build_failures", {"status": "dependency"})
+        self.assertNotIn(sources.BUILD_LOGS, cache.asked)
+        files = fixtures.files()
+        # A gzip header, then a corrupt stream (zlib.error).
+        corrupt = gzip.compress(b"{}")[:10] + b"\xff" * 20
+        for broken in (None, b"not gzip", corrupt):
+            with self.subTest(broken=broken):
+                if broken is None:
+                    files.pop(sources.BUILD_LOGS, None)
+                else:
+                    files[sources.BUILD_LOGS] = broken
+                got = tools.call(
+                    fixtures.Context(fixtures.FakeCache(files)), "build_failures", {}
+                )
+                self.assertFalse(any("failedLog" in b for b in got["builds"]))
 
     def test_filters(self):
         self.assertEqual(call("build_failures", reason="tests")["matches"], 1)

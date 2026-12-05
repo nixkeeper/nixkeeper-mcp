@@ -12,6 +12,12 @@ notes (`.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+### Added
+
+- `build_failures` and `package` give each failed build's whole log as
+  `failedLog`, its URL at build-logs.nixkeeper.com, where the logs are
+  kept for 90 days (Hydra's go after a while), when it's kept there.
+
 ## [0.5.1] - 2026-10-24
 
 ### Fixed

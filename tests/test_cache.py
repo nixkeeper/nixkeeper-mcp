@@ -96,6 +96,22 @@ class Caching(unittest.TestCase):
         self.serve(Answer(gzip.compress(b"{}"), encoding="gzip"))
         self.assertEqual(self.cache().get(URL).data, b"{}")
 
+    def test_corrupt_compression_is_a_failed_download(self):
+        # A gzip header over a corrupt stream (zlib.error), and one cut
+        # short (EOFError): what's on disk, else Unavailable.
+        corrupt = gzip.compress(b"{}")[:10] + b"\xff" * 20
+        short = gzip.compress(b"{}")[:-4]
+        for body in (corrupt, short):
+            with self.subTest(body=body):
+                self.serve(Answer(body, encoding="gzip"))
+                with self.assertRaises(cache.Unavailable):
+                    self.cache().get(URL + "?new")
+        self.serve(Answer(b"one"), Answer(corrupt, encoding="gzip"))
+        c = self.cache()
+        c.get(URL)
+        self.now += 901
+        self.assertEqual(c.get(URL).data, b"one")
+
     def test_source_down_uses_what_it_has_saying_so(self):
         self.serve(Answer(b"one"), urllib.error.URLError("no route"))
         c = self.cache()

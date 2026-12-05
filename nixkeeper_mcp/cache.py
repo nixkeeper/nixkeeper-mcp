@@ -11,6 +11,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import zlib
 
 from . import __version__
 
@@ -154,7 +155,13 @@ class Cache:
             except NotFound:
                 self.status[url] = "not found"
                 raise
-            except (urllib.error.URLError, OSError, ValueError, EOFError) as e:
+            except (
+                urllib.error.URLError,
+                OSError,
+                ValueError,
+                EOFError,
+                zlib.error,
+            ) as e:
                 why = str(getattr(e, "reason", None) or e)
                 self.status[url] = f"stale: {why}"
                 if meta:

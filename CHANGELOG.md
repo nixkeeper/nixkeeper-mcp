@@ -12,11 +12,19 @@ notes (`.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-05
+
 ### Added
 
 - `build_failures` and `package` give each failed build's whole log as
   `failedLog`, its URL at build-logs.nixkeeper.com, where the logs are
   kept for 90 days (Hydra's go after a while), when it's kept there.
+
+### Fixed
+
+- A download whose gzip encoding is corrupt counts as a failed download:
+  the copy on disk is used, else the source is unavailable, instead of
+  the tool call failing.
 
 ## [0.5.1] - 2026-10-24
 
@@ -131,7 +139,8 @@ notes (`.github/workflows/release.yml`).
   `NIXKEEPER_MCP_DASHBOARD`, `NIXKEEPER_MCP_DIGEST_OWNER` and
   `NIXKEEPER_MCP_PAGE`.
 
-[Unreleased]: https://github.com/nixkeeper/nixkeeper-mcp/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/nixkeeper/nixkeeper-mcp/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/nixkeeper/nixkeeper-mcp/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/nixkeeper/nixkeeper-mcp/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/nixkeeper/nixkeeper-mcp/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/nixkeeper/nixkeeper-mcp/compare/v0.4.0...v0.4.1

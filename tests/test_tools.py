@@ -1,3 +1,4 @@
+import gzip
 import unittest
 from datetime import timedelta
 
@@ -343,8 +344,14 @@ class BuildFailures(unittest.TestCase):
             LOG + "openttd/2026-10-12T0100-x86_64-linux-20.log",
         )
         self.assertNotIn("failedLog", got["newerInDigests"]["builds"][0])
+        # Not read when no build failed.
+        cache = fixtures.FakeCache()
+        tools.call(fixtures.Context(cache), "build_failures", {"status": "dependency"})
+        self.assertNotIn(sources.BUILD_LOGS, cache.asked)
         files = fixtures.files()
-        for broken in (None, b"not gzip"):
+        # A gzip header, then a corrupt stream (zlib.error).
+        corrupt = gzip.compress(b"{}")[:10] + b"\xff" * 20
+        for broken in (None, b"not gzip", corrupt):
             with self.subTest(broken=broken):
                 if broken is None:
                     files.pop(sources.BUILD_LOGS, None)

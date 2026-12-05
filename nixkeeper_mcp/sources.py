@@ -334,17 +334,27 @@ def _kept_logs(data):
             for path in index["logs"]
             if (found := LOG_BUILD.search(path))
         }
-    except (OSError, EOFError, ValueError, KeyError, AttributeError, TypeError):
+    except (
+        OSError,
+        EOFError,
+        zlib.error,
+        ValueError,
+        KeyError,
+        AttributeError,
+        TypeError,
+    ):
         return {}
 
 
 def with_logs(cache, found):
     """found's builds, each failed one the archive keeps with "failedLog",
     its whole log's URL (as nixkeeper's rows have it). As they are when the
-    list can't be read."""
+    list can't be read (or the cache can't keep it)."""
+    if not any(b.get("status") == "failed" for b in found):
+        return found
     try:
         kept, _ = cache.load(BUILD_LOGS, _kept_logs)
-    except Unavailable:
+    except (Unavailable, OSError):
         return found
     return [
         {**b, "failedLog": kept[str(b.get("build"))]}

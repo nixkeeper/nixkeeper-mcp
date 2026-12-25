@@ -1,5 +1,4 @@
 import json
-import sys
 import tomllib
 import unittest
 from pathlib import Path
@@ -17,12 +16,6 @@ class Names(unittest.TestCase):
             "python314packages.requests",
         )
         self.assertEqual(sources.package_key("Wesnoth"), "wesnoth")
-
-    def test_python_alias_is_the_default_python(self):
-        # The flake runs the tests with nixpkgs' python3: when an update of
-        # nixpkgs changes it, sources.PYTHON_ALIAS has to follow.
-        default = f"python{sys.version_info.major}{sys.version_info.minor}packages."
-        self.assertEqual(sources.PYTHON_ALIAS[1], default)
 
     def test_view_slug(self):
         # nixkeeper's: lower case, each run of other characters a "-".

@@ -94,8 +94,8 @@ def title_packages(title):
 
 
 # Titles name Python packages by their alias (python3Packages), rows by the
-# versioned set it points to: nixpkgs' default Python (tests/test_sources.py
-# checks it's still this one).
+# versioned set it points to: nixpkgs' default Python (the flake's
+# checks.python-alias checks it's still this one).
 PYTHON_ALIAS = ("python3packages.", "python314packages.")
 
 

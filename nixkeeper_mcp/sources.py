@@ -93,7 +93,10 @@ def title_packages(title):
     return found
 
 
-PYTHON_ALIAS = ("python3packages.", "python313packages.")
+# Titles name Python packages by their alias (python3Packages), rows by the
+# versioned set it points to: nixpkgs' default Python (the flake's
+# checks.python-alias checks it's still this one).
+PYTHON_ALIAS = ("python3packages.", "python314packages.")
 
 
 def package_key(name):
@@ -141,7 +144,7 @@ def shard_of(name, count):
 
 def resolve(cache, name):
     """The dashboard's name for name (any case; python3Packages.* as
-    python313Packages.*), or None."""
+    python314Packages.*), or None."""
     known, _ = names(cache)
     for key in (name.lower(), package_key(name)):
         if key in known:

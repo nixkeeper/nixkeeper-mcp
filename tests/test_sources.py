@@ -13,7 +13,7 @@ class Names(unittest.TestCase):
     def test_package_key(self):
         self.assertEqual(
             sources.package_key("python3Packages.Requests"),
-            "python313packages.requests",
+            "python314packages.requests",
         )
         self.assertEqual(sources.package_key("Wesnoth"), "wesnoth")
 
@@ -55,8 +55,8 @@ class Names(unittest.TestCase):
             ]
         }
         prs = sources._prs(json.dumps(raw).encode())["prs"]
-        self.assertIn("python313packages.torch", prs[0]["_keys"])
-        self.assertIn("python313packages.triton", prs[0]["_keys"])
+        self.assertIn("python314packages.torch", prs[0]["_keys"])
+        self.assertIn("python314packages.triton", prs[0]["_keys"])
 
     def test_page_beside_the_data(self):
         self.assertEqual(
@@ -80,7 +80,7 @@ class Builds(unittest.TestCase):
     def test_only_those_not_ok_parsed(self):
         self.assertEqual(
             sorted(b["attr"] for b in self.builds.not_ok),
-            ["libfoo", "openttd", "python313Packages.bar", "zzz"],
+            ["libfoo", "openttd", "python314Packages.bar", "zzz"],
         )
 
     def test_a_row_cleaned(self):
@@ -114,7 +114,7 @@ class Prs(unittest.TestCase):
         self.assertEqual(first["_keys"], {"wesnoth"})
         # "games: ..." names "games", as nixkeeper reads titles.
         self.assertEqual(second["_keys"], {"games", "wesnoth", "openttd"})
-        self.assertEqual(third["_keys"], {"python313packages.requests"})
+        self.assertEqual(third["_keys"], {"python314packages.requests"})
         self.assertNotIn("files", first)
         self.assertEqual(second["duplicates"], [{"kind": "sameDiff", "prs": [1]}])
 

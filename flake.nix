@@ -158,6 +158,24 @@
                 python3 -m unittest discover -s tests -t . -v
                 touch $out
               '';
+          # sources.PYTHON_ALIAS names the pinned nixpkgs' default Python: when
+          # an update of nixpkgs changes it, this fails until the alias follows.
+          # (Not a unit test: those run with any Python from 3.11.)
+          python-alias =
+            pkgs.runCommand "nixkeeper-mcp-python-alias" { nativeBuildInputs = [ pkgs.python3 ]; }
+              ''
+                cd ${code}
+                python3 - <<'EOF'
+                import sys
+
+                from nixkeeper_mcp.sources import PYTHON_ALIAS
+
+                default = f"python{sys.version_info.major}{sys.version_info.minor}packages."
+                if PYTHON_ALIAS[1] != default:
+                    sys.exit(f"sources.PYTHON_ALIAS is {PYTHON_ALIAS[1]}, nixpkgs' is {default}")
+                EOF
+                touch $out
+              '';
           home-manager-module =
             assert expectHomeManager { } {
               enable = false;

@@ -49,7 +49,7 @@ NAMES = {
         ["wesnoth", "o"],
         ["wesnoth-devel", "u"],
         ["openttd", "fv"],
-        ["python313Packages.requests", "u"],
+        ["python314Packages.requests", "u"],
         ["haskellPackages.aeson", "o", "haskellPackages"],
         ["unciv", "m"],
         ["firefox-esr", "n"],
@@ -125,7 +125,7 @@ ROWS = {
             ],
         },
         OPENTTD,
-        {"name": "python313Packages.requests", "attrs": ["python313Packages.requests"]},
+        {"name": "python314Packages.requests", "attrs": ["python314Packages.requests"]},
         {"name": "haskellPackages.aeson", "set": "haskellPackages"},
         {"name": "unciv", "nixStatus": "outdated"},
         {
@@ -199,7 +199,7 @@ BUILDS_CSV = (
             "libfoo,aarch64-darwin,31,ok,2026-10-12T00:00:00+00:00,libfoo-1.0,,,,,,",
             "openttd,x86_64-linux,21,failed,2026-10-14T01:00:00+00:00,openttd-14.1,"
             "15,2026-09-01T00:00:00+00:00,openttd-14.0,,compile,error: x",
-            "python313Packages.bar,aarch64-linux,40,dependency,"
+            "python314Packages.bar,aarch64-linux,40,dependency,"
             "2026-10-10T00:00:00+00:00,python3.13-bar-2,,never,,libfoo source,,",
             "wesnoth,aarch64-darwin,11,ok,2026-10-01T00:00:00+00:00,wesnoth-1.18.7,"
             ",,,,,",
@@ -388,7 +388,7 @@ VULNERABILITIES = {
                 "package": "requests",
             }
         },
-        "packages": {"python313Packages.requests": ["PYSEC-1"]},
+        "packages": {"python314Packages.requests": ["PYSEC-1"]},
     },
 }
 

@@ -75,7 +75,7 @@ class Package(unittest.TestCase):
     def test_python3packages_is_the_versioned_set(self):
         self.assertEqual(
             call("package", name="python3Packages.requests")["name"],
-            "python313Packages.requests",
+            "python314Packages.requests",
         )
 
     def test_an_attribute_only_the_digests_know(self):
@@ -367,14 +367,14 @@ class BuildFailures(unittest.TestCase):
         self.assertEqual(call("build_failures", since="24h")["matches"], 1)
         got = call("build_failures", status="dependency", blocked_by="LIBFOO")
         self.assertEqual(got["builds"][0]["blockedBy"], ["libfoo", "source"])
-        got = call("build_failures", package="python313Packages", status="notOk")
-        self.assertEqual([b["attr"] for b in got["builds"]], ["python313Packages.bar"])
+        got = call("build_failures", package="python314Packages", status="notOk")
+        self.assertEqual([b["attr"] for b in got["builds"]], ["python314Packages.bar"])
         self.assertEqual(call("build_failures", search="TTD")["matches"], 1)
         self.assertEqual(call("build_failures", status="queued")["matches"], 1)
 
     def test_longest_failing_never_first(self):
         got = call("build_failures", status="notOk", sort="longestFailing")
-        self.assertEqual(got["builds"][0]["attr"], "python313Packages.bar")
+        self.assertEqual(got["builds"][0]["attr"], "python314Packages.bar")
 
 
 class PullRequests(unittest.TestCase):
@@ -387,7 +387,7 @@ class PullRequests(unittest.TestCase):
         self.assertNotIn("files", first)
         self.assertNotIn("_keys", first)
         # By the title's package, Python's alias as the versioned set.
-        got = call("pull_requests", package="python313Packages.requests")
+        got = call("pull_requests", package="python314Packages.requests")
         self.assertEqual([p["n"] for p in got["prs"]], [3])
 
     def test_filters(self):
@@ -427,7 +427,7 @@ class UpdateAttempts(unittest.TestCase):
         self.assertEqual(got["queued"]["expectedBy"], "2026-10-19")
         self.assertTrue(got["queued"]["script"])
         self.assertEqual(
-            call("update_attempts", package="python313Packages.requests")["attr"],
+            call("update_attempts", package="python314Packages.requests")["attr"],
             "python3Packages.requests",
         )
         with self.assertRaisesRegex(tools.ToolError, "no attempt"):

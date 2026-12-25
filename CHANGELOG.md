@@ -18,6 +18,12 @@ notes (`.github/workflows/release.yml`).
   `flit4`, `pyo3`, `pytest`, `compilerCrash`, `configure`, `cargoDeps` and
   `missingTool`.
 
+### Fixed
+
+- `python3Packages.foo` finds its package, PRs and issues again: it stood
+  for `python313Packages.foo`, which nixpkgs no longer indexes, and is
+  `python314Packages.foo` now.
+
 ## [0.6.0] - 2026-12-05
 
 ### Added

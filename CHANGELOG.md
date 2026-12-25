@@ -12,6 +12,12 @@ notes (`.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+### Changed
+
+- `build_failures`' `reason` lists the digest's new reasons: `pythonName`,
+  `flit4`, `pyo3`, `pytest`, `compilerCrash`, `configure`, `cargoDeps` and
+  `missingTool`.
+
 ## [0.6.0] - 2026-12-05
 
 ### Added

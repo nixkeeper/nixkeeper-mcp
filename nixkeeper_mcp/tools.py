@@ -1206,10 +1206,14 @@ TOOLS = [
                 ),
                 "reason": _s(
                     "Why a failed build failed: compile, tests, link, header, "
-                    "cmake4, cmake, boost, pythonImport, pythonDeps, "
-                    "pythonBuild, pythonMetadata, haskellDeps, npm, lisp, home, "
-                    "download, hash, patch, substitute, missingFile, symlinks, "
-                    "patchelf, autotools, disk, other, noLog."
+                    "cmake4, cmake, boost, configure, compilerCrash, "
+                    "pythonImport, pythonDeps, pythonBuild, pythonMetadata "
+                    "(its version isn't nixpkgs'), pythonName (its pname isn't "
+                    "the project's name), flit4 (flit_core 4), pyo3, pytest "
+                    "(stopped before a test), haskellDeps, cargoDeps, npm, "
+                    "lisp, home, download, hash, patch, substitute, "
+                    "missingFile, missingTool, symlinks, patchelf, autotools, "
+                    "disk, other, noLog."
                 ),
                 "blocked_by": _s(
                     "Dependency failures blocked by this attribute (status dependency)."

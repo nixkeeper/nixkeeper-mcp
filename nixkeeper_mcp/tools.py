@@ -1083,7 +1083,7 @@ TOOLS = [
             "type": "object",
             "properties": {
                 "name": _s(
-                    "Its attribute (wesnoth, python313Packages.requests); "
+                    "Its attribute (wesnoth, python314Packages.requests); "
                     "python3Packages works too."
                 ),
                 "repology": {
@@ -1153,7 +1153,7 @@ TOOLS = [
                     "vulnerable, backport, broken, staging-next-breaks), "
                     "is:unbuilt, -is:broken, has:pr, -has:pr, "
                     "-has:maintainer, on:linux or on:darwin, in: a package "
-                    "set (python313Packages, top-level), team:, by: or "
+                    "set (python314Packages, top-level), team:, by: or "
                     "@handle, and words of a name. Without is:, every package "
                     "of the maintainer's or team's, as the page lists them. "
                     "Other words (age:, sort:...) are refused; the answer's "
@@ -1194,7 +1194,7 @@ TOOLS = [
             "type": "object",
             "properties": {
                 "package": _s(
-                    "An attribute, or a set's prefix (python313Packages): its "
+                    "An attribute, or a set's prefix (python314Packages): its "
                     "builds and its members'."
                 ),
                 "search": _s("Part of an attribute."),

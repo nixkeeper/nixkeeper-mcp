@@ -23,6 +23,8 @@ notes (`.github/workflows/release.yml`).
 - `python3Packages.foo` finds its package, PRs and issues again: it stood
   for `python313Packages.foo`, which nixpkgs no longer indexes, and is
   `python314Packages.foo` now.
+- The package's store path includes its version, so tools that compare
+  systems (nvd, dix) show it instead of `<none>`.
 
 ## [0.6.0] - 2026-12-05
 

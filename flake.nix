@@ -47,7 +47,12 @@
         # `nixkeeper-mcp`: the server on stdio, for an assistant to start.
         nixkeeper-mcp = pkgs.writeShellApplication {
           name = "nixkeeper-mcp";
-          derivationArgs.version = (lib.importTOML ./pyproject.toml).project.version;
+          # The version in the store path too: writeShellApplication names it
+          # after the program alone, and tools that compare systems read it there.
+          derivationArgs = rec {
+            inherit ((lib.importTOML ./pyproject.toml).project) version;
+            name = "nixkeeper-mcp-${version}";
+          };
           text = ''
             PYTHONPATH=${code} exec ${lib.getExe pkgs.python3} -m nixkeeper_mcp "$@"
           '';
